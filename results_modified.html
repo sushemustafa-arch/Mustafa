@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>النتائج - موقع مصطفى صدام أحمد</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body class="results">
+  <header>
+    <h1 class="animated-name">مصطفى صدام أحمد</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="news.html">الأخبار</a>
+      <a href="lessons.html">الملازم والملخصات</a>
+      <a href="results.html">النتائج</a>
+    
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+</nav>
+  </header>
+
+  <main>
+    <!-- نسبة إنجاز التصحيح العام -->
+    <section class="overall-progress">
+      <h2>نسبة إنجاز التصحيح العامة</h2>
+      <div class="progress-bar big">
+        <div id="overall-progress-fill" class="progress" style="width:100%;">100%</div>
+      </div>
+    </section>
+
+    <!-- نسبة إنجاز المواد (قابلة للتعديل يدوياً في المتغيرات داخل السكربت) -->
+    <section class="subjects-progress">
+      <h2>نسبة إنجاز تصحيح المواد</h2>
+
+      <div class="subject-progress">
+        <p>العربية: <span class="sub-percent" id="p-ar">100%</span></p>
+        <div class="progress-bar"><div id="pbar-ar" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الإنكليزية: <span class="sub-percent" id="p-en">100%</span></p>
+        <div class="progress-bar"><div id="pbar-en" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الرياضيات: <span class="sub-percent" id="p-math">100%</span></p>
+        <div class="progress-bar"><div id="pbar-math" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الأحياء: <span class="sub-percent" id="p-bio">100%</span></p>
+        <div class="progress-bar"><div id="pbar-bio" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الكيمياء: <span class="sub-percent" id="p-chem">100%</span></p>
+        <div class="progress-bar"><div id="pbar-chem" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الاجتماعيات: <span class="sub-percent" id="p-soc">100%</span></p>
+        <div class="progress-bar"><div id="pbar-soc" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الفيزياء: <span class="sub-percent" id="p-phys">100%</span></p>
+        <div class="progress-bar"><div id="pbar-phys" class="progress" style="width:100%"></div></div>
+      </div>
+    </section>
+
+    <hr />
+
+    <h2>اختر المحافظة لعرض النتائج</h2>
+    <div class="buttons-grid" id="gov-buttons">
+      <!-- أزرار المحافظات 18 زر -->
+      <button onclick="selectGov('بغداد')">بغداد</button>
+      <button onclick="selectGov('البصرة')">البصرة</button>
+      <button onclick="selectGov('نينوى')">نينوى</button>
+      <button onclick="selectGov('كركوك')">كركوك</button>
+      <button onclick="selectGov('الأنبار')">الأنبار</button>
+      <button onclick="selectGov('صلاح الدين')">صلاح الدين</button>
+      <button onclick="selectGov('ديالى')">ديالى</button>
+      <button onclick="selectGov('النجف')">النجف</button>
+      <button onclick="selectGov('كربلاء')">كربلاء</button>
+      <button onclick="selectGov('بابل')">بابل</button>
+      <button onclick="selectGov('المثنى')">المثنى</button>
+      <button onclick="selectGov('ميسان')">ميسان</button>
+      <button onclick="selectGov('ذي قار')">ذي قار</button>
+      <button onclick="selectGov('الديوانية')">الديوانية</button>
+      <button onclick="selectGov('واسط')">واسط</button>
+      <button onclick="selectGov('دهوك')">دهوك</button>
+      <button onclick="selectGov('أربيل')">أربيل</button>
+      <button onclick="selectGov('السليمانية')">السليمانية</button>
+    </div>
+
+    <div class="filters" id="filters" style="display:none; margin-top:20px;">
+      <label for="stage">اختر الصف:</label>
+      <select id="stage">
+        <option value="">اختر الصف</option>
+        <option>السادس ابتدائي</option>
+        <option>الثالث متوسط</option>
+        <option>السادس الإعدادي</option>
+      </select>
+
+      <label for="round">اختر الدور:</label>
+      <select id="round">
+        <option value="">اختر الدور</option>
+        <option>الأول</option>
+        <option>الثاني</option>
+        <option>الثالث</option>
+      </select>
+
+      <button onclick="showFilteredResults()">عرض النتائج</button>
+    </div>
+
+    <div id="results-table" style="margin-top:20px;"></div>
+  </main>
+
+  <footer>
+    <p>تمنياتي لكم بالنجاح والتفوق</p>
+  </footer>
+
+<script>
+// --- ملاحظة: لتعديل نسب المواد أو النسبة العامة، غيّر القيم هنا ---
+// قيم افتراضية قابلة للتعديل يدوياً
+const progressData = {
+  overall: 85,   // النسبة العامة
+  subjects: {
+    العربية: 90,
+    الانكليزية: 80,
+    الرياضيات: 70,
+    العلوم: 85
+  }
+};
+// تطبيق القيم على الواجهة (لا حاجة لتغيير عنصر HTML نفسه عادة)
+document.getElementById('overall-progress-fill').style.width = progressData.overall + '%';
+document.getElementById('overall-progress-fill').textContent = progressData.overall + '%';
+
+document.getElementById('pbar-ar').style.width = progressData.subjects['العربية'] + '%';
+document.getElementById('p-ar').textContent = progressData.subjects['العربية'] + '%';
+
+document.getElementById('pbar-en').style.width = progressData.subjects['الانكليزية'] + '%';
+document.getElementById('p-en').textContent = progressData.subjects['الانكليزية'] + '%';
+
+document.getElementById('pbar-math').style.width = progressData.subjects['الرياضيات'] + '%';
+document.getElementById('p-math').textContent = progressData.subjects['الرياضيات'] + '%';
+
+document.getElementById('pbar-sci').style.width = progressData.subjects['العلوم'] + '%';
+document.getElementById('p-sci').textContent = progressData.subjects['العلوم'] + '%';
+// --- نهاية التعديلات ---
+
+let selectedGov = null;
+function selectGov(gov) {
+  selectedGov = gov;
+  document.getElementById('filters').style.display = 'block';
+  document.getElementById('results-table').innerHTML = `<p>تم اختيار محافظة: <strong>${gov}</strong>. الآن اختر الصف والدور ثم اضغط عرض النتائج.</p>`;
+}
+
+function showFilteredResults() {
+  const stage = document.getElementById('stage').value;
+  const round = document.getElementById('round').value;
+  if (!selectedGov) {
+    alert('اختر المحافظة أولاً');
+    return;
+  }
+  if (!stage || !round) {
+    alert('اختر الصف والدور');
+    return;
+  }
+
+  Papa.parse('results.csv', { download: true, header: true, complete: function(r) {
+    const data = r.data.filter(row => row['المحافظة'] === selectedGov && row['الصف'] === stage && row['الدور'] === round);
+    if (data.length === 0) {
+      document.getElementById('results-table').innerHTML = '<p>لا توجد نتائج لهذه الخيارات حالياً.</p>';
+      return;
+    }
+    // بناء الجدول
+    let html = '<table><thead><tr>';
+    // رؤوس الأعمدة من مفاتيح السطر الأول
+    Object.keys(data[0]).forEach(k => {
+      html += `<th>${k}</th>`;
+    });
+    html += '</tr></thead><tbody>';
+    data.forEach(row => {
+      html += '<tr>';
+      Object.keys(row).forEach(k => {
+        html += `<td>${row[k]}</td>`;
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    document.getElementById('results-table').innerHTML = html;
+  }});
+}
+</script>
+
+</body>
+</html>

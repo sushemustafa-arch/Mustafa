@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>النتائج - موقع مصطفى صدام أحمد</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body class="results">
+  <header>
+    <h1 class="animated-name">مصطفى صدام أحمد</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="news.html">الأخبار</a>
+      <a href="lessons.html">الملازم والملخصات</a>
+      <a href="results.html">النتائج</a>
+    
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+</nav>
+  </header>
+
+  <main>
+    <!-- نسبة إنجاز التصحيح العام -->
+    <section class="overall-progress">
+      <h2>نسبة إنجاز التصحيح العامة</h2>
+      <div class="progress-bar big">
+        <div id="overall-progress-fill" class="progress" style="width:100%;">100%</div>
+      </div>
+    </section>
+
+    <!-- نسبة إنجاز المواد (قابلة للتعديل يدوياً في المتغيرات داخل السكربت) -->
+    <section class="subjects-progress">
+      <h2>نسبة إنجاز تصحيح المواد</h2>
+
+      <div class="subject-progress">
+        <p>العربية: <span class="sub-percent" id="p-ar">100%</span></p>
+        <div class="progress-bar"><div id="pbar-ar" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الإنكليزية: <span class="sub-percent" id="p-en">100%</span></p>
+        <div class="progress-bar"><div id="pbar-en" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الرياضيات: <span class="sub-percent" id="p-math">100%</span></p>
+        <div class="progress-bar"><div id="pbar-math" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الأحياء: <span class="sub-percent" id="p-bio">100%</span></p>
+        <div class="progress-bar"><div id="pbar-bio" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الكيمياء: <span class="sub-percent" id="p-chem">100%</span></p>
+        <div class="progress-bar"><div id="pbar-chem" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الاجتماعيات: <span class="sub-percent" id="p-soc">100%</span></p>
+        <div class="progress-bar"><div id="pbar-soc" class="progress" style="width:100%"></div></div>
+      </div>
+
+      <div class="subject-progress">
+        <p>الفيزياء: <span class="sub-percent" id="p-phys">100%</span></p>
+        <div class="progress-bar"><div id="pbar-phys" class="progress" style="width:100%"></div></div>
+      </div>
+    </section>
+
+    <hr />
+
+    <h2>اختر المحافظة لعرض النتائج</h2>
+    <div class="buttons-grid" id="gov-buttons">
+      <!-- أزرار المحافظات 18 زر -->
+      <button onclick="selectGov('بغداد')">بغداد</button>
+      <button onclick="selectGov('البصرة')">البصرة</button>
+      <button onclick="selectGov('نينوى')">نينوى</button>
+      <button onclick="selectGov('كركوك')">كركوك</button>
+      <button onclick="selectGov('الأنبار')">الأنبار</button>
+      <button onclick="selectGov('صلاح الدين')">صلاح الدين</button>
+      <button onclick="selectGov('ديالى')">ديالى</button>
+      <button onclick="selectGov('النجف')">النجف</button>
+      <button onclick="selectGov('كربلاء')">كربلاء</button>
+      <button onclick="selectGov('بابل')">بابل</button>
+      <button onclick="selectGov('المثنى')">المثنى</button>
+      <button onclick="selectGov('ميسان')">ميسان</button>
+      <button onclick="selectGov('ذي قار')">ذي قار</button>
+      <button onclick="selectGov('الديوانية')">الديوانية</button>
+      <button onclick="selectGov('واسط')">واسط</button>
+      <button onclick="selectGov('دهوك')">دهوك</button>
+      <button onclick="selectGov('أربيل')">أربيل</button>
+      <button onclick="selectGov('السليمانية')">السليمانية</button>
+    </div>
+
+    <div class="filters" id="filters" style="display:none; margin-top:20px;">
+      <label for="stage">اختر الصف:</label>
+      <select id="stage">
+        <option value="">اختر الصف</option>
+        <option>السادس ابتدائي</option>
+        <option>الثالث متوسط</option>
+        <option>السادس الإعدادي</option>
+      </select>
+
+      <label for="round">اختر الدور:</label>
+      <select id="round">
+        <option value="">اختر الدور</option>
+        <option>الأول</option>
+        <option>الثاني</option>
+        <option>الثالث</option>
+      </select>
+
+      <button onclick="showFilteredResults()">عرض النتائج</button>
+    </div>
+
+    <div id="results-table" style="margin-top:20px;"></div>
+  </main>
+
+  <footer>
+    <p>تمنياتي لكم بالنجاح والتفوق</p>
+  </footer>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const button = document.querySelector(".selection-box button");
+    const classSelect = document.getElementById("class-select");
+    const roundSelect = document.getElementById("round-select");
+    const paragraph = document.querySelector(".selection-box p");
+    let selectedGov = null;
+
+    // Governorate buttons
+    const govButtons = document.querySelectorAll("#gov-buttons button");
+    govButtons.forEach(btn => {
+      btn.addEventListener("click", function() {
+        selectedGov = btn.textContent.trim();
+        paragraph.textContent = "تم اختيار محافظة: " + selectedGov + ". الآن اختر الصف والدور ثم اضغط عرض النتائج.";
+        paragraph.style.color = "white";
+      });
+    });
+
+    // Redirect logic
+    button.addEventListener("click", function() {
+      const classVal = classSelect.value;
+      const roundVal = roundSelect.value;
+      if (!selectedGov) {
+        paragraph.textContent = "الرجاء اختيار المحافظة أولاً.";
+        paragraph.style.color = "red";
+        return;
+      }
+      if (classVal === "اختر الصف" || roundVal === "اختر الدور") {
+        paragraph.textContent = "الرجاء اختيار الصف والدور أولاً.";
+        paragraph.style.color = "red";
+        return;
+      }
+
+      let url = null;
+      if (classVal === "الثالث متوسط" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/rr25t/";
+      } else if (classVal === "السادس إعدادي" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/ntsth/";
+      } else if (classVal === "السادس ابتدائي" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/";
+      } else {
+        // Placeholder for الدور الثاني or unavailable
+        url = "https://results.mlazemna.com/";
+      }
+
+      paragraph.textContent = "تم اختيار محافظة: " + selectedGov + "، الصف: " + classVal + "، " + roundVal + ". يتم الآن تحويلك لصفحة النتائج...";
+      paragraph.style.color = "white";
+      window.open(url, "_blank");
+    });
+  });
+</script>
+
+
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const button = document.querySelector(".selection-box button");
+    const classSelect = document.getElementById("class-select");
+    const roundSelect = document.getElementById("round-select");
+    const paragraph = document.querySelector(".selection-box p");
+    let selectedGov = null;
+
+    // Governorate buttons
+    const govButtons = document.querySelectorAll("#gov-buttons button");
+    govButtons.forEach(btn => {
+      btn.addEventListener("click", function() {
+        selectedGov = btn.textContent.trim();
+        paragraph.textContent = "تم اختيار محافظة: " + selectedGov + ". الآن اختر الصف والدور ثم اضغط عرض النتائج.";
+        paragraph.style.color = "white";
+      });
+    });
+
+    // Redirect logic
+    button.addEventListener("click", function() {
+      const classVal = classSelect.value;
+      const roundVal = roundSelect.value;
+      if (!selectedGov) {
+        paragraph.textContent = "الرجاء اختيار المحافظة أولاً.";
+        paragraph.style.color = "red";
+        return;
+      }
+      if (classVal === "اختر الصف" || roundVal === "اختر الدور") {
+        paragraph.textContent = "الرجاء اختيار الصف والدور أولاً.";
+        paragraph.style.color = "red";
+        return;
+      }
+
+      let url = null;
+      if (classVal === "الثالث متوسط" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/rr25t/";
+      } else if (classVal === "السادس إعدادي" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/ntsth/";
+      } else if (classVal === "السادس ابتدائي" && roundVal === "الدور الأول") {
+        url = "https://results.mlazemna.com/";
+      } else {
+        // Placeholder for الدور الثاني or unavailable
+        url = "https://results.mlazemna.com/";
+      }
+
+      paragraph.textContent = "تم اختيار محافظة: " + selectedGov + "، الصف: " + classVal + "، " + roundVal + ". يتم الآن تحويلك لصفحة النتائج...";
+      paragraph.style.color = "white";
+      window.open(url, "_blank");
+    });
+  });
+</script>
+
+
+
+</body>
+</html>
+    <div class="selection-box" style="text-align:center; margin:20px 0;">
+      <label for="class-select">اختر الصف:</label>
+      <select id="class-select">
+        <option>اختر الصف</option>
+        <option>الثالث متوسط</option>
+        <option>السادس ابتدائي</option>
+        <option>السادس إعدادي</option>
+      </select>
+
+      <label for="round-select">اختر الدور:</label>
+      <select id="round-select">
+        <option>اختر الدور</option>
+        <option>الدور الأول</option>
+        <option>الدور الثاني</option>
+      </select>
+
+      <button style="margin:10px; padding:5px 15px; background:linear-gradient(to right,#6a11cb,#2575fc); color:white; border:none; border-radius:8px;">عرض النتائج</button>
+
+      <p style="margin-top:10px;">تم اختيار محافظة: الأنبار. الآن اختر الصف والدور ثم اضغط عرض النتائج.</p>
+    </div>
+

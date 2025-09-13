@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>📚 ملازم وملخصات</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; direction: rtl; text-align: right; }
+    .accordion-btn {
+      background-color: #0077cc;
+      color: white;
+      cursor: pointer;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      text-align: right;
+      outline: none;
+      font-size: 16px;
+      margin-top: 5px;
+      border-radius: 8px;
+    }
+    .accordion-content {
+      padding: 10px;
+      display: none;
+      background-color: #f1f1f1;
+      border-radius: 8px;
+    }
+    .accordion-content ul { list-style: none; padding: 0; }
+    .accordion-content li { margin: 5px 0; }
+    .accordion-content a {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 ملازم وملخصات</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a> |
+      <a href="news.html">الأخبار</a> |
+      <a href="lessons.html">الدروس</a> |
+      <a href="results.html">النتائج</a> |
+      <a href="summaries.html">📚 ملازم وملخصات</a>
+    
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+</nav>
+  </header>
+
+  <main>
+    <div class="accordion">
+      <button class="accordion-btn">📘 السادس الابتدائي</button>
+      <div class="accordion-content">
+        <ul>
+          <li><a href="https://mlazemna.com/bk6pr/" target="_blank">ملازم السادس الابتدائي 2025</a></li>
+        </ul>
+      </div>
+
+      <button class="accordion-btn">📗 الثالث المتوسط</button>
+      <div class="accordion-content">
+        <ul>
+          <li><a href="https://mlazemna.com/3thbook/" target="_blank">ملازم الثالث المتوسط 2025</a></li>
+        </ul>
+      </div>
+
+      <button class="accordion-btn">📙 السادس الإعدادي</button>
+      <div class="accordion-content">
+        <ul>
+          <li><a href="https://mlazemna.com/bk6ma/" target="_blank">ملازم السادس الإعدادي 2025</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const accButtons = document.querySelectorAll('.accordion-btn');
+    accButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>
